@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TestAntiLood — котировки</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">TestAntiLood</p>
+          <h1>Последние котировки</h1>
+        </div>
+        <span id="status">Загрузка…</span>
+      </header>
+      <section class="card">
+        <table>
+          <thead><tr><th>Биржа</th><th>Пара</th><th>Цена</th><th>Объём (24 ч)</th><th>Получено</th></tr></thead>
+          <tbody id="ticks"></tbody>
+        </table>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
