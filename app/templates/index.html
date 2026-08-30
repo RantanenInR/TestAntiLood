@@ -10,16 +10,30 @@
     <main>
       <header>
         <div>
-          <p class="eyebrow">TestAntiLood</p>
-          <h1>Последние котировки</h1>
+          <p class="eyebrow">TestAntiLood · Binance Spot</p>
+          <h1>Лимитные ордера BTCUSDT</h1>
         </div>
         <span id="status">Загрузка…</span>
       </header>
-      <section class="card">
-        <table>
-          <thead><tr><th>Биржа</th><th>Пара</th><th>Цена</th><th>Объём (24 ч)</th><th>Получено</th></tr></thead>
-          <tbody id="ticks"></tbody>
-        </table>
+      <section class="order-book" aria-labelledby="order-book-heading">
+        <div class="order-book-heading">
+          <div>
+            <h2 id="order-book-heading">Диапазон $60 000 — $90 000</h2>
+            <p id="orderbook-summary">Загрузка стакана Binance…</p>
+          </div>
+          <p class="order-book-legend"><span class="bid-dot"></span> Покупки <span class="ask-dot"></span> Продажи</p>
+        </div>
+        <div id="orderbook-chart" class="orderbook-chart" role="img" aria-label="Профиль лимитных заявок BTCUSDT"></div>
+        <div class="orderbook-tables">
+          <div>
+            <h3>Крупнейшие заявки на покупку</h3>
+            <table><thead><tr><th>Цена</th><th>Объём, BTC</th><th>Сумма, USDT</th></tr></thead><tbody id="largest-bids"></tbody></table>
+          </div>
+          <div>
+            <h3>Крупнейшие заявки на продажу</h3>
+            <table><thead><tr><th>Цена</th><th>Объём, BTC</th><th>Сумма, USDT</th></tr></thead><tbody id="largest-asks"></tbody></table>
+          </div>
+        </div>
       </section>
     </main>
     <script src="/static/app.js"></script>

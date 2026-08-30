@@ -14,6 +14,12 @@ class BinanceTicker(Ticker):
     quote_volume: Decimal | None
 
 
+@dataclass(slots=True)
+class BinanceOrderBookLevel:
+    price: Decimal
+    quantity: Decimal
+
+
 class BinanceClient(ExchangeClient):
     name = "binance"
 
@@ -30,6 +36,21 @@ class BinanceClient(ExchangeClient):
             price=Decimal(payload["lastPrice"]),
             quote_volume=Decimal(payload["quoteVolume"]),
         )
+
+    async def fetch_order_book(
+        self, symbol: str, limit: int = 1000
+    ) -> tuple[int, list[BinanceOrderBookLevel], list[BinanceOrderBookLevel]]:
+        response = await self._client.get("/api/v3/depth", params={"symbol": symbol, "limit": limit})
+        response.raise_for_status()
+        payload = response.json()
+
+        def parse_levels(levels: list[list[str]]) -> list[BinanceOrderBookLevel]:
+            return [
+                BinanceOrderBookLevel(price=Decimal(price), quantity=Decimal(quantity))
+                for price, quantity in levels
+            ]
+
+        return int(payload["lastUpdateId"]), parse_levels(payload["bids"]), parse_levels(payload["asks"])
 
     async def close(self) -> None:
         await self._client.aclose()
